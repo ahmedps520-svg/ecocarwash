@@ -432,6 +432,10 @@ ul{ margin:0; padding:0; list-style:none; }
 .live--f{ margin-top:11px; font-size:13.5px; }
 .foot__b{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-block:22px;
   border-top:1px solid var(--line); font-size:12.5px; color:var(--faint); }
+.credit{ flex-basis:100%; text-align:center; margin-top:10px; padding-top:10px;
+  border-top:1px solid var(--line); opacity:.65; font-size:11px; }
+.credit a{ color:var(--teal); transition:opacity .3s; }
+.credit a:hover{ opacity:.7; }
 
 /* ---------- 19. DOCK ---------- */
 .dock{
