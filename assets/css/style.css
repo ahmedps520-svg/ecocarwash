@@ -481,9 +481,16 @@ ul{ margin:0; padding:0; list-style:none; }
   .g--a{ grid-column:span 4; aspect-ratio:16/7; } .g--f{ grid-column:span 4; aspect-ratio:16/7; }
   .walls{ grid-template-columns:repeat(2,1fr); }
 }
+/* keep nav controls above the open menu */
+.nav .mk, .nav .brand, .nav .logo, .nav__r, .nav__act{ position:relative; z-index:3; }
+
 @media (max-width:900px){
   .nav__links{
-    position:fixed; inset:0; flex-direction:column; justify-content:center; align-items:center; gap:6px;
+    /* The sticky nav gets backdrop-filter, which makes it the containing
+       block for position:fixed children — inset:0 would then resolve against
+       the ~60px bar, pushing menu links off-screen. Pin to the viewport with
+       an explicit height instead. */
+    position:fixed; top:0; inset-inline:0; height:100dvh; flex-direction:column; justify-content:center; align-items:center; gap:6px;
     margin:0; background:rgba(255,255,255,.98); backdrop-filter:blur(20px);
     clip-path:circle(0% at calc(100% - 42px) 38px); transition:clip-path .7s var(--e); pointer-events:none;
   }
